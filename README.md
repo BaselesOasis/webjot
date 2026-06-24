@@ -1,48 +1,57 @@
-# Svelte + TS + Vite
+# WebJot
 
-This template should help get you started developing with Svelte and TypeScript in Vite.
+WebJot is a fast, offline-capable note-taking application powered by **Svelte 5**, **Vite**, and the **Djot** lightweight markup language.
 
-## Recommended IDE Setup
+It features a unique **hybrid live-preview editor** that renders your notes beautifully, while still allowing you to edit the raw markup of individual blocks simply by clicking on them.
 
-[VS Code](https://code.visualstudio.com/) + [Svelte](https://marketplace.visualstudio.com/items?itemName=svelte.svelte-vscode).
+## ✨ Features
 
-## Need an official Svelte framework?
+- 📝 **Hybrid Block Editor**: View your notes fully rendered. Click on any block (paragraph, list, heading) to instantly reveal and edit the raw `djot` markup.
+- 🎨 **Dynamic Theming & Customization**: Built-in support for Light, Dark, and Auto themes. Easily change the primary accent color using the built-in color picker to match your style perfectly.
+- ⚡ **Lightning Fast Search**: Search through all your notes (both titles and contents) instantly from the sidebar.
+- 📱 **Offline-Capable PWA**: WebJot is a Progressive Web App. Install it on your desktop or phone and use it completely offline!
+- 📓 **Djot Markup**: Writes using `djot`, a cleaner, more rigorous alternative to Markdown. Includes a handy built-in cheat sheet so you never forget the syntax.
+- 💅 **Pico CSS**: Beautiful, minimal, and fully responsive out of the box.
 
-Check out [SvelteKit](https://github.com/sveltejs/kit#readme), which is also powered by Vite. Deploy anywhere with its serverless-first approach and adapt to various platforms, with out of the box support for TypeScript, SCSS, and Less, and easily-added support for mdsvex, GraphQL, PostCSS, Tailwind CSS, and more.
+## 🚀 Getting Started
 
-## Technical considerations
+### Prerequisites
 
-**Why use this over SvelteKit?**
+Make sure you have [Node.js](https://nodejs.org/) and `pnpm` installed.
 
-- It brings its own routing solution which might not be preferable for some users.
-- It is first and foremost a framework that just happens to use Vite under the hood, not a Vite app.
+### Installation
 
-This template contains as little as possible to get started with Vite + TypeScript + Svelte, while taking into account the developer experience with regards to HMR and intellisense. It demonstrates capabilities on par with the other `create-vite` templates and is a good starting point for beginners dipping their toes into a Vite + Svelte project.
+1. Clone the repository and navigate into the directory:
+   ```bash
+   git clone https://github.com/yourusername/webjot.git
+   cd webjot
+   ```
 
-Should you later need the extended capabilities and extensibility provided by SvelteKit, the template has been structured similarly to SvelteKit so that it is easy to migrate.
+2. Install the dependencies:
+   ```bash
+   pnpm install
+   ```
 
-**Why `global.d.ts` instead of `compilerOptions.types` inside `jsconfig.json` or `tsconfig.json`?**
+3. Start the development server:
+   ```bash
+   pnpm run dev
+   ```
 
-Setting `compilerOptions.types` shuts out all other types not explicitly listed in the configuration. Using triple-slash references keeps the default TypeScript setting of accepting type information from the entire workspace, while also adding `svelte` and `vite/client` type information.
+4. Build for production (compiles the PWA service workers):
+   ```bash
+   pnpm run build
+   ```
+   You can preview the production build locally with `pnpm run preview`.
 
-**Why include `.vscode/extensions.json`?**
+## 🛠️ Technology Stack
 
-Other templates indirectly recommend extensions via the README, but this file allows VS Code to prompt the user to install the recommended extension upon opening the project.
+- **Framework**: [Svelte 5](https://svelte.dev/)
+- **Bundler**: [Vite](https://vitejs.dev/)
+- **Styling**: [Pico CSS](https://picocss.com/)
+- **Markup Parser**: [Djot](https://djot.net/)
+- **Icons**: [Lucide Svelte](https://lucide.dev/)
+- **PWA Capabilities**: `vite-plugin-pwa`
 
-**Why enable `allowJs` in the TS template?**
+## 📄 License
 
-While `allowJs: false` would indeed prevent the use of `.js` files in the project, it does not prevent the use of JavaScript syntax in `.svelte` files. In addition, it would force `checkJs: false`, bringing the worst of both worlds: not being able to guarantee the entire codebase is TypeScript, and also having worse typechecking for the existing JavaScript. In addition, there are valid use cases in which a mixed codebase may be relevant.
-
-**Why is HMR not preserving my local component state?**
-
-HMR state preservation comes with a number of gotchas! It has been disabled by default in both `svelte-hmr` and `@sveltejs/vite-plugin-svelte` due to its often surprising behavior. You can read the details [here](https://github.com/rixo/svelte-hmr#svelte-hmr).
-
-If you have state that's important to retain within a component, consider creating an external store which would not be replaced by HMR.
-
-```ts
-// store.ts
-// An extremely simple external store
-import { writable } from 'svelte/store'
-export default writable(0)
-```
-# webjot
+MIT License. Do what you want with the code!

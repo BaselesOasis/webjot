@@ -1,0 +1,551 @@
+@import '@picocss/pico';
+
+:root {
+  --sidebar-width: 300px;
+  --header-height: 60px;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  overflow: hidden; /* Prevent body scroll, manage in layout */
+}
+
+#app {
+  height: 100vh;
+  width: 100vw;
+}
+
+.layout {
+  display: flex;
+  height: 100vh;
+  width: 100%;
+}
+
+.sidebar {
+  width: var(--sidebar-width);
+  background-color: var(--pico-background-color);
+  border-right: 1px solid var(--pico-muted-border-color);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 100;
+  box-shadow: 2px 0 20px rgba(0,0,0,0.02);
+}
+
+.sidebar-header {
+  padding: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--pico-muted-border-color);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.sidebar-header h2 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.sidebar-header button {
+  margin: 0;
+  padding: 0.5rem;
+  line-height: 1;
+}
+
+.search-container {
+  padding: 0.75rem;
+  border-bottom: 1px solid var(--pico-muted-border-color);
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.search-icon {
+  position: absolute;
+  left: 1.25rem;
+  color: var(--pico-muted-color);
+}
+
+.search-input {
+  margin: 0;
+  padding-left: 2.25rem !important;
+  border-radius: 20px;
+  background-color: var(--pico-form-element-background-color);
+  border: 1px solid transparent;
+  transition: all 0.2s ease;
+}
+
+.search-input:focus {
+  background-color: var(--pico-background-color);
+  border-color: var(--pico-primary);
+  box-shadow: 0 0 0 2px rgba(var(--pico-primary-underline), 0.1);
+}
+
+.empty-search {
+  padding: 2rem 1rem;
+  text-align: center;
+  color: var(--pico-muted-color);
+  font-size: 0.9rem;
+}
+
+.notes-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0.75rem;
+  display: block;
+}
+
+.note-item {
+  padding: 0.85rem;
+  border-radius: calc(var(--pico-border-radius) * 1.5);
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  border: 1px solid transparent;
+  position: relative;
+  margin-bottom: 0.25rem;
+}
+
+.note-item:hover {
+  background-color: var(--pico-muted-color);
+  transform: translateY(-1px);
+}
+
+.note-item.active {
+  background-color: var(--pico-primary-background);
+  color: var(--pico-primary-inverse);
+  box-shadow: 0 4px 12px rgba(var(--pico-primary-underline), 0.15);
+}
+
+.note-item.active small {
+  color: var(--pico-primary-inverse);
+  opacity: 0.8;
+}
+
+.note-item-content {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.note-details {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  flex: 1;
+  padding-right: 2rem;
+}
+
+.note-details strong {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 0.95rem;
+  margin-bottom: 0.2rem;
+}
+
+.note-excerpt {
+  color: var(--pico-muted-color);
+  font-size: 0.8rem;
+  line-height: 1.3;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.delete-btn {
+  position: absolute;
+  right: 0.5rem;
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 0.4rem;
+  margin: 0;
+  opacity: 0;
+  transition: all 0.2s ease;
+  background: transparent;
+  border: none;
+  color: var(--pico-muted-color);
+}
+
+.note-item:hover .delete-btn {
+  opacity: 1;
+}
+
+.delete-btn:hover {
+  color: var(--pico-del-color);
+  background: rgba(255, 0, 0, 0.1);
+}
+
+.sidebar-footer {
+  padding: 1rem;
+  border-top: 1px solid var(--pico-muted-border-color);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  background-color: var(--pico-background-color);
+}
+
+.theme-toggles {
+  display: flex;
+  gap: 0.25rem;
+  background: var(--pico-form-element-background-color);
+  padding: 0.25rem;
+  border-radius: calc(var(--pico-border-radius) * 1.5);
+}
+
+.icon-btn {
+  margin: 0;
+  padding: 0.4rem;
+  border: none;
+  background: transparent;
+  color: var(--pico-muted-color);
+  border-radius: var(--pico-border-radius);
+  transition: all 0.2s ease;
+}
+
+.icon-btn:hover {
+  color: var(--pico-color);
+}
+
+.icon-btn.active {
+  background: var(--pico-background-color);
+  color: var(--pico-primary);
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.color-picker-container {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.color-picker-container svg {
+  color: var(--pico-muted-color);
+}
+
+.color-picker-wrapper {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  overflow: hidden;
+  position: relative;
+  border: 2px solid var(--pico-muted-border-color);
+  cursor: pointer;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  transition: transform 0.2s ease;
+}
+
+.color-picker-wrapper:hover {
+  transform: scale(1.1);
+}
+
+.color-picker-wrapper input[type="color"] {
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.main-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  position: relative;
+  background-color: var(--pico-form-element-background-color);
+}
+
+.mobile-header {
+  display: none;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  border-bottom: 1px solid var(--pico-muted-border-color);
+  background-color: var(--pico-background-color);
+}
+
+.mobile-header .brand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  overflow: hidden;
+}
+
+.mobile-header h2 {
+  margin: 0;
+  font-size: 1.1rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mobile-header button {
+  margin: 0;
+  padding: 0.5rem;
+  line-height: 1;
+}
+
+.editor-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 100%;
+  max-width: 850px;
+  margin: 0 auto;
+  background-color: var(--pico-background-color);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.06);
+  border-left: 1px solid var(--pico-muted-border-color);
+  border-right: 1px solid var(--pico-muted-border-color);
+}
+
+.editor-header {
+  padding: 1.5rem 2rem;
+  border-bottom: 1px solid var(--pico-muted-border-color);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.title-input {
+  margin: 0;
+  flex: 1;
+  font-size: 1.5rem;
+  font-weight: bold;
+  padding: 0.5rem;
+  border: none;
+  background: transparent;
+}
+.title-input:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+.editor-header .actions button {
+  margin: 0;
+  padding: 0.5rem 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.editor-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  cursor: text;
+}
+
+/* Hybrid Live Preview Block Editor Styles */
+.textarea-wrapper {
+  display: grid;
+  width: 100%;
+}
+
+.textarea-wrapper::after {
+  content: attr(data-replicated-value);
+  white-space: pre-wrap;
+  visibility: hidden;
+  grid-area: 1 / 1 / 2 / 2;
+  border: 1px solid transparent;
+  padding: 0.5rem;
+}
+
+.textarea-wrapper textarea {
+  resize: none;
+  overflow: hidden;
+  grid-area: 1 / 1 / 2 / 2;
+  border: 1px dashed var(--pico-primary-focus);
+  border-radius: var(--pico-border-radius);
+  background: var(--pico-form-element-background-color);
+  padding: 0.5rem;
+  margin: 0;
+  color: var(--pico-color);
+  box-shadow: none;
+  transition: none;
+  outline: none;
+}
+
+.textarea-wrapper textarea:focus {
+  outline: none;
+  border: 1px solid var(--pico-primary);
+  box-shadow: 0 0 0 2px rgba(var(--pico-primary-underline), 0.1);
+}
+
+/* Block styles to match rendered font rules seamlessly */
+.block-editor textarea, .block-editor::after {
+  font-family: var(--pico-font-family);
+  line-height: 1.6;
+  font-size: 1rem;
+}
+
+.block-editor.block-h1 textarea, .block-editor.block-h1::after {
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.block-editor.block-h2 textarea, .block-editor.block-h2::after {
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.block-editor.block-h3 textarea, .block-editor.block-h3::after {
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.block-editor.block-blockquote textarea, .block-editor.block-blockquote::after {
+  border-left: 4px solid var(--pico-primary);
+  padding-left: 1rem;
+  color: var(--pico-muted-color);
+  font-style: italic;
+}
+
+.block-editor.block-code textarea, .block-editor.block-code::after {
+  font-family: monospace;
+  background-color: var(--pico-code-background-color);
+  padding: 1rem;
+  border-radius: var(--pico-border-radius);
+}
+
+/* Block preview elements */
+.block-preview {
+  padding: 0.5rem;
+  border: 1px solid transparent;
+  border-radius: var(--pico-border-radius);
+  cursor: text;
+  min-height: 1.5rem;
+  transition: background-color 0.1s ease;
+}
+
+.block-preview:hover {
+  background-color: var(--pico-muted-border-color);
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: var(--pico-muted-color);
+  text-align: center;
+  padding: 2rem;
+}
+
+.empty-state svg {
+  margin-bottom: 1rem;
+  opacity: 0.5;
+}
+
+.empty-state h2 {
+  margin-bottom: 0.5rem;
+  color: var(--pico-muted-color);
+}
+
+/* djot rendered content styles */
+.djot-content > *:first-child {
+  margin-top: 0;
+}
+.djot-content > *:last-child {
+  margin-bottom: 0;
+}
+.djot-content h1, .djot-content h2, .djot-content h3 {
+  margin-top: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+.djot-content p {
+  margin-bottom: 0;
+  line-height: 1.6;
+}
+.djot-content ul, .djot-content ol {
+  margin-bottom: 0;
+  padding-left: 1.5rem;
+}
+.djot-content blockquote {
+  border-left: 4px solid var(--pico-primary);
+  padding-left: 1rem;
+  color: var(--pico-muted-color);
+  margin-bottom: 0;
+}
+.djot-content pre {
+  background-color: var(--pico-code-background-color);
+  padding: 1rem;
+  border-radius: var(--pico-border-radius);
+  overflow-x: auto;
+  margin-bottom: 0;
+}
+
+/* Mobile responsive */
+@media (max-width: 768px) {
+  .sidebar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    transform: translateX(-100%);
+  }
+  
+  .sidebar.open {
+    transform: translateX(0);
+    box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+  }
+  
+  .mobile-header {
+    display: flex;
+  }
+  
+  .editor-header {
+    padding: 1rem;
+  }
+  
+  .editor-body {
+    padding: 1rem;
+  }
+}
+
+/* Cheat Sheet Styles */
+.cheatsheet-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+  max-height: 50vh;
+  overflow-y: auto;
+  padding-right: 0.5rem;
+}
+
+.cs-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.cs-item code {
+  font-size: 0.9rem;
+  padding: 0.25rem 0.5rem;
+  background: var(--pico-code-background-color);
+  border-radius: var(--pico-border-radius);
+  width: fit-content;
+  border: 1px solid var(--pico-muted-border-color);
+}
